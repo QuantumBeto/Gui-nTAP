@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guión de Presentación — Planify</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --violet: #5E548E;
+    --violet-light: #9F86C0;
+    --violet-pale: #E9E4F5;
+    --violet-dark: #231942;
+    --ink: #1A1025;
+    --muted: #7B6FA3;
+    --surface: #F7F4FC;
+    --white: #FFFFFF;
+    --border: rgba(94,84,142,0.15);
+    --shadow: 0 4px 32px rgba(94,84,142,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--violet-dark);
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 80%, rgba(159,134,192,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 20%, rgba(94,84,142,0.4) 0%, transparent 55%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(159,134,192,0.2);
+    border: 1px solid rgba(159,134,192,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--violet-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #BE95FF;
+    animation: pulse 2s infinite;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    color: var(--violet-light);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.01em;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    animation: fadeDown 0.6s 0.3s ease both;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .meta-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .meta-sep {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+    align-self: center;
+  }
+
+  /* ── TIMELINE WRAPPER ── */
+  .timeline-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 4rem 2rem 5rem;
+    position: relative;
+  }
+
+  .section-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--violet);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* vertical line */
+  .timeline {
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--violet-pale), var(--violet-light), var(--violet-pale));
+  }
+
+  /* ── CARD ── */
+  .card {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 72px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.3s; }
+  .card:nth-child(4) { animation-delay: 0.4s; }
+  .card:nth-child(5) { animation-delay: 0.5s; }
+  .card:nth-child(6) { animation-delay: 0.6s; }
+
+  .card-avatar {
+    position: absolute;
+    left: 0;
+    top: 1.25rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--violet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 2px var(--violet-light);
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover .card-avatar {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px var(--violet);
+  }
+
+  .card-number {
+    position: absolute;
+    left: 38px;
+    top: 10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--violet-dark);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .card-inner {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card:hover .card-inner {
+    box-shadow: 0 8px 48px rgba(94,84,142,0.18);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    padding: 1.25rem 1.5rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .card-header-info { flex: 1; }
+
+  .card-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--violet-dark);
+    margin-bottom: 3px;
+  }
+
+  .card-role {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--violet-pale);
+    color: var(--violet);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .toggle-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--violet-pale);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--violet);
+    font-size: 16px;
+    transition: background 0.2s, transform 0.3s;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .card-inner.open .toggle-btn { transform: rotate(45deg); background: var(--violet); color: var(--white); }
+
+  .card-body {
+    display: none;
+    padding: 1.5rem;
+  }
+
+  .card-inner.open .card-body { display: block; }
+
+  /* script sections */
+  .script-section { margin-bottom: 1.25rem; }
+  .script-section:last-child { margin-bottom: 0; }
+
+  .script-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--violet);
+    margin-bottom: 8px;
+  }
+
+  .script-label::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 2px;
+    background: var(--violet-light);
+    border-radius: 2px;
+  }
+
+  .script-text {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #3D2F5A;
+    background: linear-gradient(135deg, #F9F7FE, #F2EEF9);
+    border-left: 3px solid var(--violet-light);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .tip-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #FFF9E6;
+    border: 1px solid #F5D97A;
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #7A5C00;
+    font-weight: 400;
+  }
+
+  .tip-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--violet-dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .footer strong { color: var(--violet-light); }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--violet);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 100px;
+    padding: 10px 22px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .print-btn:hover { background: #4a3f72; transform: translateY(-1px); }
+
+  .print-btn svg { width: 16px; height: 16px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .timeline::before { left: 20px; }
+    .card { padding-left: 56px; }
+    .card-avatar { width: 44px; height: 44px; font-size: 12px; top: 1.1rem; }
+    .card-number { left: 28px; top: 8px; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+
+  @media print {
+    .print-btn { display: none; }
+    .card-inner { box-shadow: none; border: 1px solid #ddd; }
+    .card-body { display: block !important; }
+    .toggle-btn { display: none; }
+    body { background: white; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Guión oficial de presentación
+    </div>
+    <h1>Plan<span>ify</span></h1>
+    <p class="hero-sub">Tópicos Avanzados de Programación · Instituto Tecnológico de Toluca</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Integrantes</span>
+        <span class="meta-value">6</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-label">Duración aprox.</span>
+        <span class="meta-value">15 – 18 min</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-label">Turno por persona</span>
+        <span class="meta-value">2 – 3 min</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-label">Stack</span>
+        <span class="meta-value">React · Node · Oracle</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TIMELINE -->
+<main class="timeline-wrap">
+  <p class="section-eyebrow">Orden de participación</p>
+  <h2 class="section-title">¿Qué dice cada quien?</h2>
+
+  <div class="timeline">
+
+    <!-- 1. Diego -->
+    <div class="card">
+      <div class="card-number">1</div>
+      <div class="card-avatar">DA</div>
+      <div class="card-inner" id="card1">
+        <div class="card-header" onclick="toggle('card1')">
+          <div class="card-header-info">
+            <p class="card-name">Diego Alberto Aguilar Sánchez</p>
+            <p class="card-role">Apertura y presentación del problema</p>
+          </div>
+          <span class="card-tag">🎤 Turno 1</span>
+          <button class="toggle-btn" aria-label="Expandir">+</button>
+        </div>
+        <div class="card-body">
+          <div class="script-section">
+            <p class="script-label">Saludo e introducción</p>
+            <p class="script-text">
+              Buenos días / tardes. Mi nombre es Diego Aguilar y junto a mi equipo les voy a presentar <strong>Planify</strong>, nuestra aplicación final del curso de Tópicos Avanzados de Programación.<br><br>
+              Para comenzar, me gustaría plantearles una situación que seguramente les es familiar: ¿cuántas veces al día revisan su correo, sus notas, una hoja de cálculo y un chat para saber en qué van con sus pendientes? Esa fragmentación de herramientas genera confusión, duplica la información y hace que perdamos tiempo valioso.
+            </p>
+          </div>
+          <div class="script-section">
+            <p class="script-label">Propuesta de valor</p>
+            <p class="script-text">
+              Planify nace para resolver exactamente eso. Es una aplicación web de gestión de tareas y productividad colaborativa, diseñada para que equipos e individuos puedan organizar su trabajo en un solo lugar, de manera visual y accesible desde cualquier dispositivo con internet.<br><br>
+              En concreto, Planify permite crear espacios de trabajo personales o compartidos, asignar tareas con roles y permisos, establecer fechas límite con recordatorios automáticos y visualizar el avance de proyectos en tiempo real.
+            </p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            Haz una pausa breve después de la primera pregunta para que el público la asimile antes de continuar.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Rogelio -->
+    <div class="card">
+      <div class="card-number">2</div>
+      <div class="card-avatar">RD</div>
+      <div class="card-inner" id="card2">
+        <div class="card-header" onclick="toggle('card2')">
+          <div class="card-header-info">
+            <p class="card-name">Rogelio Díaz Rodríguez</p>
+            <p class="card-role">Funcionalidades e identidad visual</p>
+          </div>
+          <span class="card-tag">🎤 Turno 2</span>
+          <button class="toggle-btn" aria-label="Expandir">+</button>
+        </div>
+        <div class="card-body">
+          <div class="script-section">
+            <p class="script-label">Funcionalidades principales</p>
+            <p class="script-text">
+              Gracias Diego. Yo soy Rogelio Díaz y les hablaré de lo que Planify puede hacer.<br><br>
+              La aplicación cuenta con gestión completa de apartados —que son los espacios de trabajo— y de tareas. Cada tarea puede tener título, descripción, una prioridad de cuatro niveles: baja, media, alta o crítica; urgencia, fecha y hora límite, y hasta un color personalizado. Además, dentro de cada tarea se pueden crear subtareas para dividir el trabajo en pasos más pequeños.
+            </p>
+          </div>
+          <div class="script-section">
+            <p class="script-label">Colaboración e identidad visual</p>
+            <p class="script-text">
+              Para el trabajo en equipo, incluimos un sistema de invitaciones por correo con tokens UUID y expiración automática, tres roles de acceso —Propietario, Editor y Lector— y recordatorios configurables por notificación, correo o ambos.<br><br>
+              En cuanto a la identidad visual, elegimos el violeta como color primario —tono #5E548E— porque transmite confianza y modernidad. Usamos la fuente Bakbak One, bordes redondeados, espaciado generoso y soporte completo para modo claro y oscuro, respetando la preferencia del sistema operativo del usuario.
+            </p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            Señala las capturas de pantalla en la presentación cuando menciones la identidad visual.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Luz Regina -->
+    <div class="card">
+      <div class="card-number">3</div>
+      <div class="card-avatar">LR</div>
+      <div class="card-inner" id="card3">
+        <div class="card-header" onclick="toggle('card3')">
+          <div class="card-header-info">
+            <p class="card-name">Luz Regina Ortiz Limon</p>
+            <p class="card-role">Arquitectura y stack tecnológico</p>
+          </div>
+          <span class="card-tag">🎤 Turno 3</span>
+          <button class="toggle-btn" aria-label="Expandir">+</button>
+        </div>
+        <div class="card-body">
+          <div class="script-section">
+            <p class="script-label">Tipo de aplicación y arquitectura</p>
+            <p class="script-text">
+              Hola, soy Luz Regina Ortiz. Les explicaré cómo está construida Planify por dentro.<br><br>
+              Planify es una aplicación web de tipo SPA —Single Page Application—. Elegimos este enfoque porque permite acceso inmediato desde cualquier navegador sin necesidad de instalar nada, facilita el despliegue continuo y es compatible con todos los dispositivos gracias al diseño responsive.<br><br>
+              La arquitectura está organizada en tres capas claramente separadas: la capa de presentación con React 18 y Tailwind CSS, la capa de negocio con Node.js y Express como API REST, y la capa de datos con Oracle SQL Developer siguiendo el patrón DAO.
+            </p>
+          </div>
+          <div class="script-section">
+            <p class="script-label">Stack tecnológico</p>
+            <p class="script-text">
+              En el frontend tenemos componentes React reutilizables organizados por dominio: TaskCard, ApartadoBoard, MemberChip, PriorityBadge, entre otros. En el backend, los endpoints están organizados por recurso: /usuarios, /apartados, /tareas e /invitaciones.<br><br>
+              Para la autenticación usamos JWT con refresh tokens, y para las notificaciones hay un worker en segundo plano que verifica recordatorios pendientes cada minuto. El control de versiones fue con Git y GitHub, usando ramas por feature para coordinar el trabajo en equipo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Betzabe -->
+    <div class="card">
+      <div class="card-number">4</div>
+      <div class="card-avatar">BE</div>
+      <div class="card-inner" id="card4">
+        <div class="card-header" onclick="toggle('card4')">
+          <div class="card-header-info">
+            <p class="card-name">Betzabe Esteban Laureano</p>
+            <p class="card-role">Base de datos y patrón DAO</p>
+          </div>
+          <span class="card-tag">🎤 Turno 4</span>
+          <button class="toggle-btn" aria-label="Expandir">+</button>
+        </div>
+        <div class="card-body">
+          <div class="script-section">
+            <p class="script-label">Esquema de base de datos</p>
+            <p class="script-text">
+              Yo soy Betzabe Esteban y me encargué del diseño de la base de datos.<br><br>
+              El esquema de Planify tiene 9 tablas principales, 10 secuencias de auto-incremento, índices de rendimiento y 3 vistas. Todo sigue la Tercera Forma Normal. Las tablas más importantes son: usuarios, preferencias_usuario, apartados, apartado_miembros, invitaciones, tareas, subtareas, etiquetas y recordatorios.
+            </p>
+          </div>
+          <div class="script-section">
+            <p class="script-label">Patrón DAO y desafíos resueltos</p>
+            <p class="script-text">
+              El patrón DAO encapsula toda la lógica de acceso a datos separándola del negocio. Cada entidad tiene su propio DAO con métodos CRUD: UsuarioDAO, ApartadoDAO, TareaDAO, RecordatorioDAO e InvitacionDAO.<br><br>
+              Enfrentamos tres desafíos importantes. Primero, gestionar roles distintos por apartado: lo resolvimos con una restricción UNIQUE en la tabla apartado_miembros. Segundo, invitar a usuarios que aún no tienen cuenta: guardamos el correo y un token UUID, y al aceptar la invitación el sistema los registra automáticamente. Tercero, el modo oscuro con colores personalizados por usuario: lo logramos con variables CSS que se alternan según la preferencia guardada en base de datos.
+            </p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            Si el tiempo lo permite, menciona brevemente cómo los índices mejoran el rendimiento de consultas frecuentes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Alonso -->
+    <div class="card">
+      <div class="card-number">5</div>
+      <div class="card-avatar">AM</div>
+      <div class="card-inner" id="card5">
+        <div class="card-header" onclick="toggle('card5')">
+          <div class="card-header-info">
+            <p class="card-name">Alonso Martínez Martínez</p>
+            <p class="card-role">Pruebas y despliegue</p>
+          </div>
+          <span class="card-tag">🎤 Turno 5</span>
+          <button class="toggle-btn" aria-label="Expandir">+</button>
+        </div>
+        <div class="card-body">
+          <div class="script-section">
+            <p class="script-label">Pruebas realizadas</p>
+            <p class="script-text">
+              Buenas, soy Alonso Martínez. Yo me encargué de la estrategia de pruebas del proyecto.<br><br>
+              Realizamos tres niveles de pruebas. Las pruebas unitarias con Jest verifican las funciones del backend de forma aislada. Las pruebas de integración con Supertest validan los endpoints de extremo a extremo: por ejemplo, que el POST a /api/tareas cree correctamente una tarea, rechace peticiones sin apartado_id, y valide el campo de prioridad.<br><br>
+              Las pruebas de aceptación fueron manuales con usuarios reales siguiendo escenarios concretos. Los cuatro casos resultaron aceptados: un editor puede crear y asignar tareas urgentes, un lector solo puede visualizar sin editar, los recordatorios llegan por correo con hasta dos minutos de diferencia por el worker, y el modo oscuro persiste al recargar la página.
+            </p>
+          </div>
+          <div class="script-section">
+            <p class="script-label">Despliegue</p>
+            <p class="script-text">
+              En cuanto al despliegue, separamos los tres componentes: el frontend en React está desplegado en Vercel, el backend con Express en Railway, y la base de datos Oracle XE corre en el servidor del curso. El repositorio está en GitHub bajo el flujo de ramas por feature que mencionó Luz Regina.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Alan -->
+    <div class="card">
+      <div class="card-number">6</div>
+      <div class="card-avatar">AA</div>
+      <div class="card-inner" id="card6">
+        <div class="card-header" onclick="toggle('card6')">
+          <div class="card-header-info">
+            <p class="card-name">Alan Roberto Avilés Sierra</p>
+            <p class="card-role">Conclusiones y cierre</p>
+          </div>
+          <span class="card-tag">🎤 Turno 6</span>
+          <button class="toggle-btn" aria-label="Expandir">+</button>
+        </div>
+        <div class="card-body">
+          <div class="script-section">
+            <p class="script-label">Conclusiones del equipo</p>
+            <p class="script-text">
+              Hola, soy Alan Avilés y cerraré la presentación con lo que aprendimos del proyecto.<br><br>
+              Planify representó para nuestro equipo una experiencia de desarrollo integral. Logramos construir una aplicación web funcional aplicando los conceptos vistos a lo largo del semestre: la arquitectura de tres capas con el patrón DAO demostró ser escalable y fácil de mantener durante el desarrollo iterativo. El esquema Oracle quedó bien normalizado con índices que mejoran significativamente las consultas más frecuentes.
+            </p>
+          </div>
+          <div class="script-section">
+            <p class="script-label">Aprendizajes y agradecimiento</p>
+            <p class="script-text">
+              La identidad visual coherente —paleta, tipografía e iconografía— generó una experiencia de usuario agradable y profesional, algo que no siempre se considera en proyectos académicos. Y trabajar con Git en equipo nos enseñó la importancia de definir un flujo de ramas desde el primer día para evitar conflictos.<br><br>
+              En resumen, Planify es el resultado de semanas de trabajo colaborativo aplicando ingeniería real. Muchas gracias por su atención. Quedamos a sus órdenes para cualquier pregunta.
+            </p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            Al terminar, todos los integrantes pueden ponerse de pie juntos para recibir preguntas del jurado.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <div style="text-align:center; margin-top:2rem;">
+    <button class="print-btn" onclick="window.print()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4"/></svg>
+      Imprimir / Guardar como PDF
+    </button>
+  </div>
+</main>
+
+<footer class="footer">
+  Planify · <strong>Instituto Tecnológico de Toluca</strong> · Ingeniería en Sistemas Computacionales
+</footer>
+
+<script>
+  function toggle(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+  // Abrir el primero por defecto
+  document.getElementById('card1').classList.add('open');
+</script>
+</body>
+</html>
